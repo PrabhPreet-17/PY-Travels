@@ -1,3 +1,8 @@
-import  server  from './app/server.js';
+import server from './app/server.js';
 
-Deno.serve(server);
+const port = Number(Deno.env.get("PORT") ?? 8000);
+
+Deno.serve({
+    port,
+    hostname: "0.0.0.0"
+}, server);
